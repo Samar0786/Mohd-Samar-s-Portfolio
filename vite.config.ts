@@ -45,7 +45,7 @@ export default defineConfig(async ({ command, mode }) => {
       const nitroMod = await import("nitro/vite");
       plugins.push(
         nitroMod.nitro({
-          defaultPreset: "cloudflare-module",
+          defaultPreset: "vercel",
         }),
       );
     } catch {
