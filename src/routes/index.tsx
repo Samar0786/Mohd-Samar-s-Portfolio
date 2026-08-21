@@ -4,6 +4,7 @@ import { Download, ExternalLink, Github, Linkedin, Mail, MapPin } from "lucide-r
 import { Nav } from "@/components/portfolio/Nav";
 import { GitHubActivity } from "@/components/portfolio/GitHubActivity";
 import { Card, Chip, Section } from "@/components/portfolio/ui";
+import { MobilePdfViewer } from "@/components/portfolio/MobilePdfViewer";
 
 export const Route = createFileRoute("/")({
   head: () => ({

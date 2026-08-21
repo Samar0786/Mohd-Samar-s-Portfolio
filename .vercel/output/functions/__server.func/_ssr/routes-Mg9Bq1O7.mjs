@@ -1,9 +1,9 @@
 import { i as __toESM } from "../_runtime.mjs";
 import { i as require_react, r as require_jsx_runtime, t as useQuery } from "../_libs/react+tanstack__react-query.mjs";
 import { E as isRedirect, g as useRouter } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as TSS_SERVER_FUNCTION, i as createServerFn, o as getServerFnById } from "./server-BIZxExZ6.mjs";
+import { a as TSS_SERVER_FUNCTION, i as createServerFn, o as getServerFnById } from "./server-CUAret0z.mjs";
 import { a as Linkedin, c as Download, i as Mail, n as Moon, o as Github, r as MapPin, s as ExternalLink, t as Sun } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-Ce7ORdn_.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Mg9Bq1O7.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function useServerFn(serverFn) {
@@ -559,31 +559,42 @@ function Index() {
 						download: true,
 						className: "inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Download, { className: "size-4" }), " Download PDF"]
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "mt-6 overflow-hidden rounded-lg border border-border",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("object", {
-							data: RESUME_PATH,
-							type: "application/pdf",
-							className: "h-[70vh] w-full",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "p-6 text-sm text-muted-foreground",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-									className: "font-mono text-xs text-primary",
-									children: "// placeholder"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-									className: "mt-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "hidden md:block w-full",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("object", {
+								data: RESUME_PATH,
+								type: "application/pdf",
+								className: "h-[70vh] w-full",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+									className: "p-4 text-sm text-muted-foreground",
 									children: [
-										"Résumé PDF not uploaded yet. Upload",
+										"PDF preview not available.",
 										" ",
-										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-											className: "font-mono",
-											children: "Mohd_Samar_Resume.pdf"
-										}),
-										" to the site's public folder and this preview and the download button will both use it — no other change needed."
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+											href: RESUME_PATH,
+											target: "_blank",
+											rel: "noreferrer",
+											className: "text-primary underline",
+											children: "Open PDF"
+										})
 									]
-								})]
+								})
 							})
-						})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col items-center gap-4 p-8 md:hidden",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-center text-sm text-muted-foreground",
+								children: "PDF preview is not supported on mobile browsers."
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+								href: RESUME_PATH,
+								target: "_blank",
+								rel: "noreferrer",
+								className: "inline-flex items-center gap-2 rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary transition-opacity hover:opacity-80",
+								children: "View Resume in Browser"
+							})]
+						})]
 					})] })
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Section, {

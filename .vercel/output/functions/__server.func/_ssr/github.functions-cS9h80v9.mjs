@@ -1,5 +1,5 @@
-import { a as TSS_SERVER_FUNCTION, i as createServerFn } from "./server-BIZxExZ6.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/github.functions-CH--6gIH.js
+import { a as TSS_SERVER_FUNCTION, i as createServerFn } from "./server-CUAret0z.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/github.functions-cS9h80v9.js
 var createServerRpc = (serverFnMeta, splitImportFn) => {
 	const url = "/_serverFn/" + serverFnMeta.id;
 	return Object.assign(splitImportFn, {
