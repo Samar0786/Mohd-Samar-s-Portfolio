@@ -228,17 +228,24 @@ function Index() {
               <Download className="size-4" /> Download PDF
             </a>
             <div className="mt-6 overflow-hidden rounded-lg border border-border">
-              <object data={RESUME_PATH} type="application/pdf" className="h-[70vh] w-full">
-                <div className="p-6 text-sm text-muted-foreground">
-                  <p className="font-mono text-xs text-primary">// placeholder</p>
-                  <p className="mt-2">
-                    Résumé PDF not uploaded yet. Upload{" "}
-                    <span className="font-mono">Mohd_Samar_Resume.pdf</span> to the site&apos;s
-                    public folder and this preview and the download button will both use it — no
-                    other change needed.
-                  </p>
-                </div>
+              {/* Desktop: native PDF object tag */}
+              <object
+                data={RESUME_PATH}
+                type="application/pdf"
+                className="hidden h-[70vh] w-full md:block"
+              >
+                <iframe
+                  src={`https://docs.google.com/gview?url=${encodeURIComponent("https://mohd-samar-s-portfolio.vercel.app" + RESUME_PATH)}&embedded=true`}
+                  className="h-[70vh] w-full"
+                  title="Résumé preview"
+                />
               </object>
+              {/* Mobile: Google Docs viewer works on all mobile browsers */}
+              <iframe
+                src={`https://docs.google.com/gview?url=${encodeURIComponent("https://mohd-samar-s-portfolio.vercel.app" + RESUME_PATH)}&embedded=true`}
+                className="h-[80vh] w-full md:hidden"
+                title="Résumé preview"
+              />
             </div>
           </Card>
         </Section>
