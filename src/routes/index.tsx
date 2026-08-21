@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+﻿import { createFileRoute } from "@tanstack/react-router";
 import { Download, ExternalLink, Github, Linkedin, Mail, MapPin } from "lucide-react";
 
 import { Nav } from "@/components/portfolio/Nav";
@@ -227,25 +227,34 @@ function Index() {
             >
               <Download className="size-4" /> Download PDF
             </a>
-            <div className="mt-6 overflow-hidden rounded-lg border border-border">
+                        <div className="mt-6 overflow-hidden rounded-lg border border-border">
               {/* Desktop: native PDF object tag */}
               <object
                 data={RESUME_PATH}
                 type="application/pdf"
                 className="hidden h-[70vh] w-full md:block"
               >
-                <iframe
-                  src={`https://docs.google.com/gview?url=${encodeURIComponent("https://mohd-samar-s-portfolio.vercel.app" + RESUME_PATH)}&embedded=true`}
-                  className="h-[70vh] w-full"
-                  title="Résumé preview"
-                />
+                <p className="p-4 text-sm text-muted-foreground">
+                  PDF preview not available.{" "}
+                  <a href={RESUME_PATH} target="_blank" rel="noreferrer" className="text-primary underline">
+                    Open PDF
+                  </a>
+                </p>
               </object>
-              {/* Mobile: Google Docs viewer works on all mobile browsers */}
-              <iframe
-                src={`https://docs.google.com/gview?url=${encodeURIComponent("https://mohd-samar-s-portfolio.vercel.app" + RESUME_PATH)}&embedded=true`}
-                className="h-[80vh] w-full md:hidden"
-                title="Résumé preview"
-              />
+              {/* Mobile: open in new tab — most reliable on all mobile browsers */}
+              <div className="flex flex-col items-center gap-4 p-8 md:hidden">
+                <p className="text-center text-sm text-muted-foreground">
+                  PDF preview is not supported on mobile browsers.
+                </p>
+                <a
+                  href={RESUME_PATH}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md border border-primary px-4 py-2 text-sm font-medium text-primary transition-opacity hover:opacity-80"
+                >
+                  View Resume in Browser
+                </a>
+              </div>
             </div>
           </Card>
         </Section>
