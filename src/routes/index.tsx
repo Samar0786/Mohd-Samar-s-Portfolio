@@ -229,18 +229,20 @@ function Index() {
             </a>
                         <div className="mt-6 overflow-hidden rounded-lg border border-border">
               {/* Desktop: native PDF object tag */}
-              <object
-                data={RESUME_PATH}
-                type="application/pdf"
-                className="hidden h-[70vh] w-full md:block"
-              >
-                <p className="p-4 text-sm text-muted-foreground">
-                  PDF preview not available.{" "}
-                  <a href={RESUME_PATH} target="_blank" rel="noreferrer" className="text-primary underline">
-                    Open PDF
-                  </a>
-                </p>
-              </object>
+              <div className="hidden md:block w-full">
+                <object
+                  data={RESUME_PATH}
+                  type="application/pdf"
+                  className="h-[70vh] w-full"
+                >
+                  <p className="p-4 text-sm text-muted-foreground">
+                    PDF preview not available.{" "}
+                    <a href={RESUME_PATH} target="_blank" rel="noreferrer" className="text-primary underline">
+                      Open PDF
+                    </a>
+                  </p>
+                </object>
+              </div>
               {/* Mobile: open in new tab — most reliable on all mobile browsers */}
               <div className="flex flex-col items-center gap-4 p-8 md:hidden">
                 <p className="text-center text-sm text-muted-foreground">
