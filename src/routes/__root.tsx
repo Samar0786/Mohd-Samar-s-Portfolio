@@ -73,18 +73,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mohd Samar — Full-Stack & Data Engineering" },
+      { title: "Mohd Samar — Full-Stack Developer & Software Engineer" },
       {
         name: "description",
         content:
-          "Portfolio of Mohd Samar, full-stack developer and B.Tech CS student at IIIT Pune, with published HCI research and production web systems.",
+          "Portfolio of Mohd Samar, full-stack developer and Software Engineering Intern, B.Tech CS from IIIT Pune, with published HCI research and production web systems.",
       },
       { name: "author", content: "Mohd Samar" },
-      { property: "og:title", content: "Mohd Samar — Full-Stack & Data Engineering" },
+      { property: "og:title", content: "Mohd Samar — Full-Stack Developer & Software Engineer" },
       {
         property: "og:description",
         content:
-          "Portfolio of Mohd Samar, full-stack developer and B.Tech CS student at IIIT Pune.",
+          "Portfolio of Mohd Samar, full-stack developer and Software Engineering Intern, IIIT Pune graduate.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -3,6 +3,9 @@ import { Moon, Sun } from "lucide-react";
 
 const SECTIONS = [
   { id: "about", label: "about" },
+  { id: "experience", label: "experience" },
+  { id: "education", label: "education" },
+  { id: "awards", label: "awards" },
   { id: "research", label: "research" },
   { id: "projects", label: "projects" },
   { id: "resume", label: "résumé" },
@@ -109,7 +112,7 @@ export function Nav() {
           <a href="#top" className="font-display text-lg font-bold leading-tight">
             Mohd Samar
           </a>
-          <p className="mt-1 font-mono text-xs text-muted-foreground">full-stack / data eng</p>
+          <p className="mt-1 font-mono text-xs text-muted-foreground">full-stack developer</p>
           <nav className="mt-10 flex flex-col gap-1">
             {SECTIONS.map((s) => (
               <a

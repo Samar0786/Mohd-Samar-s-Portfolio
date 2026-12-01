@@ -1,82 +1,109 @@
-﻿import { createFileRoute } from "@tanstack/react-router";
-import { Download, ExternalLink, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Award, Download, ExternalLink, Github, Linkedin, Mail, MapPin } from "lucide-react";
 
 import { Nav } from "@/components/portfolio/Nav";
 import { GitHubActivity } from "@/components/portfolio/GitHubActivity";
-import { Card, Chip, Section } from "@/components/portfolio/ui";
+import { Card, Chip, Section, TimelineItem } from "@/components/portfolio/ui";
 import { MobilePdfViewer } from "@/components/portfolio/MobilePdfViewer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mohd Samar — Full-Stack Developer & Data Engineering" },
+      { title: "Mohd Samar — Full-Stack Developer & Software Engineer" },
       {
         name: "description",
         content:
-          "Mohd Samar — B.Tech CS at IIIT Pune. Full-stack developer (React, Node, Express, FastAPI) with published HCI research. Projects, résumé and contact.",
+          "Mohd Samar — B.Tech CS at IIIT Pune. Full-stack developer and Software Engineering Intern (React, Next.js, Node, Spring Boot, AWS) with published HCI research. Experience, projects, résumé and contact.",
       },
-      { property: "og:title", content: "Mohd Samar — Full-Stack Developer & Data Engineering" },
+      { property: "og:title", content: "Mohd Samar — Full-Stack Developer & Software Engineer" },
       {
         property: "og:description",
         content:
-          "Full-stack developer building scalable web applications, with published HCI research from IIIT Pune.",
+          "Full-stack developer and software engineering intern, with published HCI research from IIIT Pune.",
       },
     ],
   }),
   component: Index,
 });
 
-const HERO_STACK = ["React.js", "Node.js", "Express.js", "MongoDB", "FastAPI", "Python"];
+const HERO_STACK = ["React.js", "Next.js", "Node.js", "Spring Boot", "TypeScript", "AWS"];
 
 const SKILL_GROUPS = [
-  { label: "Languages", items: ["C", "C++", "Python", "JavaScript", "HTML", "CSS"] },
-  { label: "Frameworks", items: ["React.js", "Node.js", "Express.js", "FastAPI"] },
+  { label: "Languages", items: ["C", "C++", "Python", "Java", "JavaScript", "TypeScript", "HTML", "CSS"] },
+  { label: "Frameworks", items: ["React.js", "Next.js", "Node.js", "Express.js", "Spring Boot", "FastAPI"] },
+  { label: "Frontend", items: ["Tailwind CSS", "shadcn/ui", "Responsive UI"] },
   { label: "Databases", items: ["MongoDB", "MySQL", "PostgreSQL"] },
-  { label: "Developer Tools", items: ["Git", "GitHub", "Postman", "VS Code", "Linux"] },
+  {
+    label: "Cloud & Tools",
+    items: ["Docker", "AWS (EC2, IAM, CloudWatch)", "Git", "GitHub", "Postman", "Jira", "Linux"],
+  },
   {
     label: "Concepts",
-    items: [
-      "REST APIs",
-      "JWT Authentication",
-      "RBAC",
-      "Microservices Architecture",
-      "System Design Basics",
-    ],
+    items: ["REST APIs", "JWT", "RBAC", "Agile", "Database Migrations", "Microservices", "Data Structures & Algorithms"],
   },
 ];
+
+const EXPERIENCE = [
+  {
+    period: "Sep 2026 – Present",
+    title: "Software Engineering Intern",
+    org: "Bqarlson Software Technologies Pvt. Ltd.",
+    meta: "Remote · Pune, India",
+    points: [
+      "Deployed the Learnly app on AWS EC2 and configured IAM-scoped CloudWatch logging and monitoring.",
+      "Built 14 REST APIs in Java and Spring Boot for the company's production application, working from assigned Jira tickets in an Agile workflow.",
+      "Implementing Razorpay payment gateway for student course payments in the Learnly app.",
+      "Mentored a team of 4 fellow interns as their manager-appointed first-line technical contact, guiding them on Git/GitHub workflow, backend and frontend implementation, and application architecture.",
+      "Built Learnly's Next.js, TypeScript, Tailwind CSS, and shadcn/ui frontend components and Node.js/Express APIs with MySQL; implemented JWT authentication, password hashing, request validation, centralized error handling, and Docker-based database migrations; tested with Postman.",
+    ],
+    tags: ["Java", "Spring Boot", "Next.js", "TypeScript", "Node.js", "MySQL", "Docker", "AWS"],
+  },
+];
+
+const EDUCATION = [
+  {
+    period: "2022 – 2026",
+    title: "B.Tech. in Computer Science",
+    org: "Indian Institute of Information Technology, Pune",
+    meta: "CGPA: 7.86 / 10",
+  },
+  {
+    period: "2018 – 2020",
+    title: "CBSE Class XII",
+    org: "Deoria Senior Secondary School, Deoria",
+    meta: "81.3%",
+  },
+];
+
+const AWARD_CERT_PATH = "/Team_Player_Award.pdf";
 
 const PROJECTS = [
   {
     title: "Smart Hospital AI Platform",
     period: "2026",
     points: [
-      "Built a full-stack healthcare platform using React.js, Node.js, Express.js, and MongoDB, with role-based dashboards for patients, doctors, and administrators.",
-      "Designed secure REST APIs with JWT authentication and RBAC, covering appointment scheduling, medical report management, and duplicate-booking prevention.",
-      "Integrated 3 FastAPI-based ML microservices for diabetes, heart disease, and liver disease prediction, communicating with the backend via REST.",
-      "Tuned classification threshold and class weights to prioritize recall for clinical screening, outperforming three published diabetes-prediction models by 10%+ recall on the same dataset.",
+      "Built a React, Node.js, and MongoDB healthcare platform with role-based dashboards and secure APIs for appointments and medical reports.",
+      "Integrated three FastAPI ML services for diabetes, heart disease, and liver disease prediction, deployed on Render; tuned the diabetes classifier to prioritize recall, achieving 10%+ higher recall than three published models on the same dataset.",
+      "Implemented JWT authentication, RBAC, and duplicate-booking prevention for secure appointment workflows.",
     ],
-    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "FastAPI"],
+    tags: ["React.js", "Node.js", "MongoDB", "FastAPI", "JWT", "RBAC"],
     links: [
-      {
-        label: "backend repo",
-        href: "https://github.com/Samar0786/Smart-Hospital-AI-Platform-backend",
-      },
+      { label: "frontend repo", href: "https://github.com/Samar0786/Smart-Hospital-AI-Platform-frontend" },
+      { label: "backend repo", href: "https://github.com/Samar0786/Smart-Hospital-AI-Platform-backend" },
     ],
   },
   {
     title: "SPMS@IIITP — Student Project Management System",
     period: "2025–2026",
     points: [
-      "Co-built a full-stack system on React.js, Node.js, and MongoDB replacing IIIT Pune's manual Excel-based project tracking, now serving 1,500+ students and 500+ projects annually.",
-      "Designed semester-specific workflows after requirement analysis with college administration, capturing distinct rules and dependencies across each stage of a student's project lifecycle.",
-      "Built admin and faculty controls for project allocation, mentorship, and evaluation across the complete project lifecycle; mentored the incoming team through handover.",
+      "Co-built a React, Node.js, and MongoDB platform to replace Excel-based project tracking at IIIT Pune, supporting 1,500+ students and 500+ projects annually.",
+      "Developed semester-specific workflows and faculty/admin controls for project allocation, mentorship, and evaluation.",
+      "Integrated WebSocket-based chat and GitHub link functionality to improve student–faculty collaboration.",
     ],
-    tags: ["React.js", "Node.js", "MongoDB"],
+    tags: ["React.js", "Node.js", "MongoDB", "WebSocket"],
     links: [
-      {
-        label: "repo",
-        href: "https://github.com/Student-Project-Management-System-IIITP/Student-Project-Management-System-IIITP",
-      },
+      { label: "live site", href: "https://student-project-management-system-i.vercel.app/", live: true },
+      { label: "repo", href: "https://github.com/Amrut00/Student-Project-Management" },
     ],
   },
 ];
@@ -102,7 +129,7 @@ function Index() {
                 className="size-2 rounded-full"
                 style={{ backgroundColor: "var(--color-success)" }}
               />
-              available for full-stack &amp; data engineering roles
+              open to full-stack &amp; backend roles
             </p>
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-tight md:text-5xl">
               Mohd Samar
@@ -111,9 +138,10 @@ function Index() {
               Building systems that hold up under real users.
             </p>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-              B.Tech Computer Science, IIIT Pune (2022–2026). Full-stack developer with experience
-              building scalable web applications — React.js, Node.js, Express.js, FastAPI — and
-              published HCI research on making those systems usable, not just functional.
+              Software Engineering Intern at Bqarlson Software Technologies and B.Tech Computer
+              Science graduate (IIIT Pune, 2026). I build responsive web apps and REST APIs with
+              React, Next.js, Node.js and Spring Boot, and I have published HCI research on making
+              those systems usable, not just functional.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {HERO_STACK.map((t) => (
@@ -130,21 +158,83 @@ function Index() {
           </p>
           <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
             <p>
-              I&apos;m a B.Tech Computer Science student at IIIT Pune (2022–2026, CGPA 7.86/10) and
-              a full-stack developer experienced with React.js, Node.js, Express.js, MongoDB, MySQL,
-              and PostgreSQL.
+              I&apos;m a full-stack developer and Software Engineering Intern building responsive web
+              applications and REST APIs with React.js, Next.js, Node.js, Express.js, TypeScript,
+              Java, and SQL/NoSQL databases. I graduated with a B.Tech in Computer Science from IIIT
+              Pune (2022–2026, CGPA 7.86/10).
             </p>
             <p>
-              I work across REST API design, JWT authentication, and RBAC, and I&apos;ve integrated
-              FastAPI-based ML services with frontend interfaces. Alongside project work I&apos;ve
-              solved 300+ problems across LeetCode, GeeksforGeeks, and CodeChef, and scored 97.43
-              percentile in JEE Mains 2022.
+              I&apos;m familiar with JWT authentication, RBAC, Docker, AWS (EC2, IAM, CloudWatch), and
+              ML service integration. Alongside project work I&apos;ve solved 300+ problems across
+              LeetCode, GeeksforGeeks, and CodeChef, and scored 97.43 percentile in JEE Mains 2022.
             </p>
             <p>
-              I&apos;m currently interviewing for full-stack, data engineering, and junior software
-              engineering roles.
+              I&apos;m currently looking for full-stack and backend software engineering roles.
             </p>
           </div>
+        </Section>
+
+        {/* Experience */}
+        <Section id="experience" eyebrow="experience" title="Experience">
+          <div className="space-y-8">
+            {EXPERIENCE.map((e) => (
+              <TimelineItem key={e.title + e.period} {...e}>
+                <ul className="mt-4 space-y-2.5">
+                  {e.points.map((point) => (
+                    <li key={point} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent-2" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {e.tags.map((t) => (
+                    <Chip key={t} tone="teal">{t}</Chip>
+                  ))}
+                </div>
+              </TimelineItem>
+            ))}
+          </div>
+        </Section>
+
+        {/* Education */}
+        <Section id="education" eyebrow="education" title="Education">
+          <div className="space-y-8">
+            {EDUCATION.map((e) => (
+              <TimelineItem key={e.title} {...e} />
+            ))}
+          </div>
+        </Section>
+
+        {/* Awards */}
+        <Section id="awards" eyebrow="awards" title="Honors & awards">
+          <Card>
+            <div className="flex items-start gap-4">
+              <span className="rounded-lg border border-border p-2.5 text-primary">
+                <Award className="size-5" />
+              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold">Team Player Award</h3>
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  Bqarlson Software Technologies Pvt. Ltd. · Nov 2026
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Recognized for fostering collaboration, supporting teammates, and contributing to
+                  shared team success.
+                </p>
+                {AWARD_CERT_PATH && (
+                  <a
+                    href={AWARD_CERT_PATH}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 font-mono text-sm text-primary hover:underline"
+                  >
+                    view certificate <ExternalLink className="size-3.5" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </Card>
         </Section>
 
         {/* Research */}
@@ -163,7 +253,7 @@ function Index() {
               collaboration in academic project management workflows.
             </p>
             <a
-              href="https://link.springer.com/chapter/10.1007/978-3-032-22934-2_4f"
+              href="https://link.springer.com/chapter/10.1007/978-3-032-22934-2_4"
               target="_blank"
               rel="noreferrer"
               className="mt-5 inline-flex items-center gap-1.5 font-mono text-sm text-primary hover:underline"
@@ -209,7 +299,7 @@ function Index() {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 font-mono text-sm text-primary hover:underline"
                     >
-                      <Github className="size-3.5" /> {l.label}
+                      {"live" in l && l.live ? <ExternalLink className="size-3.5" /> : <Github className="size-3.5" />} {l.label}
                     </a>
                   ))}
                 </div>
@@ -283,9 +373,15 @@ function Index() {
             <div className="border-t border-border pt-6">
               <p className="font-mono text-xs text-muted-foreground">Certifications</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                The Complete Full-Stack Web Development Bootcamp (Udemy) — HTML, CSS, JavaScript,
-                React.js, Node.js, Express.js, PostgreSQL, REST APIs, Authentication, Git, Web
-                Deployment.
+                The Complete Full-Stack Web Development Bootcamp (Udemy) —{" "}
+                <a
+                  href="https://www.udemy.com/certificate/UC-4e8b51bb-62ac-4b4b-98d4-fc6a7f6dd2a5/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  view certificate
+                </a>
               </p>
             </div>
           </div>

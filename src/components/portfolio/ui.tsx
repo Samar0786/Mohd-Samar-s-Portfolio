@@ -74,3 +74,28 @@ export function Chip({ children, tone = "muted" }: { children: ReactNode; tone?:
     <span className={`rounded-full border px-3 py-1 font-mono text-xs ${cls}`}>{children}</span>
   );
 }
+
+export function TimelineItem({
+  period,
+  title,
+  org,
+  meta,
+  children,
+}: {
+  period: string;
+  title: string;
+  org: string;
+  meta?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="relative border-l border-border pl-6">
+      <span aria-hidden className="absolute -left-[5px] top-1.5 size-2.5 rounded-full bg-primary" />
+      <p className="font-mono text-xs text-muted-foreground">{period}</p>
+      <h3 className="mt-1 font-display text-lg font-bold">{title}</h3>
+      <p className="text-sm text-foreground">{org}</p>
+      {meta && <p className="mt-0.5 font-mono text-xs text-muted-foreground">{meta}</p>}
+      {children}
+    </div>
+  );
+}
